@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'admin',
+  'title':'Researcher Dashboard' if is_researcher else 'Admin Dashboard',
+  'subtitle':'Monitor course coordinator domains, contributions, response patterns and course-wide analytics.' if is_researcher else 'Monitor contributions, review response patterns, and access course-wide analytics and outputs.',
+  'user_counts': user_counts,
+  'survey_counts': survey_counts,
+  'form_counts': form_counts,
+  'domain_counts': domain_counts,
+  'admin_accounts': admin_accounts,
+  'is_researcher': is_researcher,
+  'mapping_count': mapping_count,
+  'checklist_count': checklist_count,
+  'timeline': timeline,
+  'means': infographic.means,
+  'ranking': infographic.ranking,
+  'workforce': infographic.workforce,
+  'heatmap_years': heatmap.years,
+  'course_mean': heatmap.course_mean,
+  'submissions_href': url_for('admin_submissions'),
+  'heatmap_href': url_for('heatmap'),
+  'infographic_href': url_for('infographic'),
+  'courses_href': url_for('admin_courses'),
+  'notification_settings_href': url_for('researcher_notifications') if is_researcher else None,
+  'heroImage': url_for('static', filename='images/researcher_dashboard_badge.png') if is_researcher else url_for('static', filename='images/admin_dashboard_badge.png')
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

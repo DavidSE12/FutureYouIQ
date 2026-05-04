@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'dashboard',
+  'role':'faculty',
+  'heroImage': url_for('static', filename='images/faculty_dashboard_page.png'),
+  'title':'Faculty Dashboard',
+  'subtitle':'Complete faculty-specific surveys, document subject mapping, and review course-level outputs.',
+  'heroTag':'Evidence-based course collaboration',
+  'inputs': [
+    {'title':'Subject Mapping Survey','description':'Capture where employability development is embedded across subjects and year levels.','href': url_for('subject_mapping')},
+    {'title':'Faculty Employability Survey','description':'Share faculty conceptions of graduate employability.','href': url_for('take_survey', respondent_type='faculty')},
+  ],
+  'outputs': [
+    {'title':'Course heatmap','description':'Review mapping activity across the four phases.','href': url_for('heatmap')},
+    {'title':'Course infographic','description':'View the shared employability summary for the course.','href': url_for('infographic')},
+  ],
+  'latest': []
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

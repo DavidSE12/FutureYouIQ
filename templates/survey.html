@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ survey_role|title }} Employability Survey</h2>
+  <p class="muted">5-point Likert scale. Please complete the participant information and then rate the importance of each item.</p>
+  <form method="post" class="stack-form">
+    <section class="form-section">
+      <h3>Participant information</h3>
+      <div class="grid two">
+        <label>{% if survey_role == 'students' %}Course of study{% else %}Main role/function{% endif %}<input type="text" name="role_desc" required></label>
+        {% if survey_role == 'industry' %}
+        <label>Hiring involvement<select name="hiring"><option value="Yes">Yes</option><option value="No">No</option></select></label>
+        {% endif %}
+        <label>Status
+          <select name="employment">
+            {% if survey_role == 'students' %}
+              <option>Full time</option><option>Part time</option><option>Other</option>
+            {% elif survey_role == 'faculty' %}
+              <option>Full time</option><option>Part time</option><option>Casual</option><option>Other</option>
+            {% else %}
+              <option>Full time</option><option>Part time</option><option>Casual</option><option>Contractor</option><option>Self-employed</option><option>Other</option>
+            {% endif %}
+          </select>
+        </label>
+        <label>Age range<select name="age">{% for age in ['18-23','24-29','30-34','35-39','40-44','45-49','50-54','55-59','60+'] %}<option>{{ age }}</option>{% endfor %}</select></label>
+        {% if survey_role == 'industry' %}
+        <label>Annual income<select name="income">{% for income in ['$0-14,000','$15-29,000','$30-44,000','$45-59,000','$60-74,000','$75-89,000','$90,000+'] %}<option>{{ income }}</option>{% endfor %}</select></label>
+        <label>Graduate hiring in same or related discipline<select name="graduatehire"><option value="Yes">Yes</option><option value="No">No</option></select></label>
+        {% endif %}
+        <label>Gender<select name="gender"><option>Woman</option><option>Man</option><option>Non-binary</option><option>Other</option><option>Prefer not to say</option></select></label>
+        <label>Course name<input type="text" name="course_name" value="Bachelor of Prosthetics and Orthotics (Honours)"></label>
+      </div>
+    </section>
+
+    {% for dim_key, dim_label in dimensions %}
+    <section class="form-section">
+      <h3>{{ loop.index }}. {{ dim_label }}</h3>
+      <table class="matrix-table">
+        <thead><tr><th>Item</th><th>Rating</th></tr></thead>
+        <tbody>
+        {% for item in items[dim_key] %}
+          <tr>
+            <td>{{ item }}</td>
+            <td>
+              <select name="{{ dim_key }}_{{ loop.index }}" required>
+                <option value="">Select</option>
+                {% for value, label in [('1','1'),('2','2'),('3','3'),('4','4'),('5','5')] %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+    {% endfor %}
+    <button class="btn primary" type="submit">Submit survey</button>
+  </form>
+</div>
+{% endblock %}

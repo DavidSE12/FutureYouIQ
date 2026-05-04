@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="page-header"><h1>{{ config.title }}</h1><p>Read-only result view.</p></div>
+  <div class="action-row"><a class="btn" href="{{ url_for('export_submission', kind='survey', submission_id=row['id'], fmt='pdf') }}">Download PDF</a><a class="btn" href="{{ url_for('export_submission', kind='survey', submission_id=row['id'], fmt='png') }}">Download PNG</a></div>
+  <section class="section-card"><h2>Participant Information</h2>
+    <ul class="list-plain compact">
+      <li><strong>Course:</strong> {{ course_name_from_code(row['course_code']) }}</li>
+      {% for field in config.demographics %}
+      <li><strong>{{ field.label }}</strong> {% if field.type == 'course_select' %}{{ course_name_from_code(demographics[field.name]) }}{% else %}{{ demographics[field.name] }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% for section in sections %}
+  <section class="section-card">
+    <h2>{{ section.title }}</h2>
+    <p><strong>Definition:</strong> {{ section.definition }}</p>
+    <p><strong>{{ config.section_headers[section.key] }}</strong></p>
+    <table class="data-table"><thead><tr><th>Item</th><th>Selected response</th></tr></thead><tbody>
+      {% for item in section['items'] %}
+      <tr><td>{{ item.display_number }}) {{ item.text }}</td><td>{{ format_likert(responses[item.number|string]) }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+    <p><strong>Section mean:</strong> {{ section_means[section.key] }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

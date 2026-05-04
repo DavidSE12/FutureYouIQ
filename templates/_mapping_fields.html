@@ -1,0 +1,30 @@
+{% macro mapping_block(item, mode='binary') -%}
+<div class="mapping-block">
+  <h4>{{ item.title }}<br><span>{{ item.name }}</span></h4>
+  <p>{{ item.description }}</p>
+  <label>{{ item.question }}
+    {% if mode == 'ternary' %}
+      <select name="{{ item.key }}_mode" data-toggle-target="{{ item.key }}_opts" data-toggle-yes="1,2" required>
+        <option value="0">No/Not a subject requirement</option>
+        <option value="1">Yes 1</option>
+        <option value="2">Yes 2</option>
+      </select>
+    {% else %}
+      <select name="{{ item.key }}_present" data-toggle-target="{{ item.key }}_opts" data-toggle-yes="1" required>
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+      </select>
+    {% endif %}
+  </label>
+  <div class="toggle-area" id="{{ item.key }}_opts" style="display:none;">
+    <label>Suggested options
+      <select name="{{ item.key }}_options" multiple size="{{ 8 if item.options|length > 7 else 6 }}">
+        {% for option in item.options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Other
+      <textarea name="{{ item.key }}_options_other" rows="2"></textarea>
+    </label>
+  </div>
+</div>
+{%- endmacro %}

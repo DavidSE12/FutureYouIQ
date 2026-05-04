@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-narrow">
+  <section class="hero-banner compact">
+    <div>
+      <span class="eyebrow">Researcher settings</span>
+      <h1>Email notification settings</h1>
+      <p class="lead">Control the email notification sent when a new course coordinator account is created.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+      </div>
+    </div>
+    <div class="hero-visual role-badge">✉️</div>
+  </section>
+
+  <div class="form-card elevated">
+    <form method="post" class="stack-form">
+      <label>Sender email
+        <input type="email" name="sender_email" value="{{ settings.sender_email }}" required>
+      </label>
+      <p class="helper-text">Use the Gmail account that will send notification emails. For this project, you can use <strong>easonhanyichen@gmail.com</strong>.</p>
+
+      <label>Recipient email
+        <input type="email" name="recipient_email" value="{{ settings.recipient_email }}" required>
+      </label>
+      <p class="helper-text">This is the email address that will receive new admin/course coordinator registration notifications.</p>
+
+      <label>Gmail app password
+        <input type="password" name="smtp_app_password" placeholder="Paste the 16-character Gmail app password">
+      </label>
+      <p class="helper-text">
+        Leave this blank to keep the current saved app password.
+        {% if settings.smtp_app_password %}<strong>An app password is already saved.</strong>{% else %}<strong>No app password is saved yet.</strong>{% endif %}
+        Do not use your normal Gmail login password.
+      </p>
+
+      {% if settings.smtp_app_password %}
+      <label class="inline-check">
+        <input type="checkbox" name="clear_app_password" value="1">
+        Clear saved app password
+      </label>
+      {% endif %}
+
+      <label class="toggle-setting">
+        <input type="checkbox" name="admin_signup_enabled" value="1" {% if settings.admin_signup_enabled %}checked{% endif %}>
+        <span>
+          <strong>Admin registration notifications</strong>
+          <small>Send an email when a new admin/course coordinator registers.</small>
+        </span>
+      </label>
+
+      <button class="btn primary" type="submit">Save notification settings</button>
+    </form>
+  </div>
+
+  <article class="card elevated">
+    <h3>How this works</h3>
+    <p class="muted">After these settings are saved, the system can send email directly from this website when a new admin user registers.</p>
+    <ul class="list-plain compact">
+      <li>SMTP server: smtp.gmail.com</li>
+      <li>Port: 587</li>
+      <li>Security: TLS</li>
+      <li>Password type: Gmail app password</li>
+    </ul>
+    <p class="helper-text">For security, the saved app password is never displayed back on this page. Enter a new one only when you want to replace it.</p>
+  </article>
+</div>
+{% endblock %}

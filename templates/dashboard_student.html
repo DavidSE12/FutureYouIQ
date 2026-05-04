@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'dashboard',
+  'role':'students',
+  'heroImage': url_for('static', filename='images/student_dashboard_page.png'),
+  'title':'Student Dashboard',
+  'subtitle':'Complete your survey tasks and explore shared course insights.',
+  'heroTag':'Preparation, practice and presentation',
+  'inputs': [
+    {'title':'Student Employability Survey','description':'Share your perspective on the eight employability dimensions.','href': url_for('take_survey', respondent_type='students')},
+    {'title':'Student Signalling Checklist','description':'Record your preparation, practice and signalling experiences.','href': url_for('student_checklist')},
+  ],
+  'outputs': [
+    {'title':'Course heatmap','description':'View subject mapping activity across year levels and phases.','href': url_for('heatmap')},
+    {'title':'Course infographic','description':'See the shared employability summary for the current course.','href': url_for('infographic')},
+  ],
+  'latest': []
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

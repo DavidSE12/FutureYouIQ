@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'dashboard',
+  'role':'industry',
+  'heroImage': url_for('static', filename='images/industry_dashboard_page.png'),
+  'title':'Industry Dashboard',
+  'subtitle':'Contribute your industry perspective and access the shared course outputs.',
+  'heroTag':'Industry insight for graduate employability',
+  'inputs': [
+    {'title':'Industry Employability Survey','description':'Share the knowledge, skills and attributes you value in recent graduates.','href': url_for('take_survey', respondent_type='industry')},
+  ],
+  'outputs': [
+    {'title':'Course heatmap','description':'See how employability activity is embedded across the course.','href': url_for('heatmap')},
+    {'title':'Course infographic','description':'View the shared summary of employability conceptions and workforce demographics.','href': url_for('infographic')},
+  ],
+  'latest': []
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

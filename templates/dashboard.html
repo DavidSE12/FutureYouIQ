@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Dashboard</h2>
+  <p>Welcome, <strong>{{ current_user['username'] }}</strong>. Role: <strong>{{ current_user['user_type'] }}</strong>.</p>
+  <div class="stats-grid">
+    <div class="stat-card"><span>{{ counts.surveys }}</span><small>Surveys submitted</small></div>
+    <div class="stat-card"><span>{{ counts.subject_mappings }}</span><small>Subject mappings submitted</small></div>
+    <div class="stat-card"><span>{{ counts.student_mappings }}</span><small>Student checklists submitted</small></div>
+  </div>
+</section>
+<section class="grid two">
+  <div class="card">
+    <h3>Your next actions</h3>
+    <ul>
+      {% if current_user['user_type'] in ['faculty', 'admin'] %}
+      <li><a href="{{ url_for('subject_mapping') }}">Complete faculty subject mapping</a></li>
+      <li><a href="{{ url_for('analytics') }}">Review heat map and analytics</a></li>
+      {% endif %}
+      {% if current_user['user_type'] in ['students', 'admin'] %}
+      <li><a href="{{ url_for('student_checklist') }}">Complete student employability mapping and checklist</a></li>
+      {% endif %}
+      {% if current_user['user_type'] in ['faculty', 'industry', 'students'] %}
+      <li><a href="{{ url_for('employability_survey', role=current_user['user_type']) }}">Complete employability survey</a></li>
+      {% endif %}
+    </ul>
+  </div>
+  <div class="card subtle">
+    <h3>Framework sequence</h3>
+    <ol>
+      <li>Preparation — Industry Awareness</li>
+      <li>Preparation — Self-Awareness</li>
+      <li>Practice — Practical Experience</li>
+      <li>Performance — Observed Signals / Checklist</li>
+      <li>Analytics — Heat Map and Infographic</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

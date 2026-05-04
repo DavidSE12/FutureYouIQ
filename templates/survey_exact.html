@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-narrow">
+  <section class="hero-banner compact">
+    <div>
+      <span class="eyebrow">Thank you for contributing to this study</span>
+      <h1>{{ config.title }}</h1>
+      <p class="lead">Your responses help strengthen collaboration across faculty, industry and students.</p>
+    </div>
+    <div class="hero-visual icon-panel">📝</div>
+  </section>
+
+  <div class="card form-card-wide">
+    {% for paragraph in config.intro %}<p>{{ paragraph }}</p>{% endfor %}
+    <form method="post" class="stack-form survey-form">
+      <section class="section-card">
+        <h2>Survey Information</h2>
+        <p>Please complete the survey below.</p>
+        <p>Thank you!</p>
+        <label>{{ config.consent_label }}
+          <select name="consent" required>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="section-card">
+        <h2>Course Selection</h2>
+        <p>Select the course relevant to this submission.</p>
+        <label>{{ config.course_label }}
+          <select name="course_code" required>
+            {% for code, name in course_choices %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+          </select>
+        </label>
+      </section>
+
+      <section class="section-card">
+        <h2>Demographics</h2>
+        <p>Please complete the survey below.</p>
+        <p>Thank you!</p>
+        <div class="grid two">
+          {% for field in config.demographics %}
+            <label>{{ field.label }}
+              {% if field.helper %}<span class="helper-text">{{ field.helper }}</span>{% endif %}
+              {% if field.type == 'text' %}
+                <input type="text" name="{{ field.name }}" {% if field.required %}required{% endif %}>
+              {% else %}
+                <select name="{{ field.name }}" {% if field.required %}required{% endif %}>
+                  {% for option in field.options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+                </select>
+              {% endif %}
+            </label>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Employability Survey</h2>
+        <p>Please complete the survey below.</p>
+        <p>Thank you!</p>
+        <p>From this point, there are eight employability sections with a range of 4-9 question items in each.</p>
+        <p>Each question will be rated on a five-point Likert scale:</p>
+        <ul class="list-plain compact">
+          <li>1 = Strongly Disagree</li>
+          <li>2 = Disagree</li>
+          <li>3 = Slightly Agree</li>
+          <li>4 = Agree</li>
+          <li>5 = Strongly Agree</li>
+        </ul>
+        <p>*Source - Employability Dimensions - Rosenberg, S., Heimler, R., &amp; Morote, E. S. (2012). Basic employability skills: A triangular design approach. Education+ Training, 54(1), 7-20.</p>
+        <p>{{ config.section_prompt }}</p>
+
+        {% for section in sections %}
+          <div class="survey-section exact-survey">
+            <h3>{{ section['title'] }}</h3>
+            <p><strong>Definition:</strong> {{ section['definition'] }}</p>
+            <p><strong>{{ config.section_headers[section['key']] }}</strong></p>
+            <div class="likert-grid">
+              {% for item in section['items'] %}
+                <div class="likert-item">
+                  <label for="item_{{ item.number }}"><span class="item-number">{{ item.display_number }})</span> {{ item.text }}</label>
+                  <select id="item_{{ item.number }}" name="item_{{ item.number }}" required>
+                    <option value="" selected disabled>Select a response</option>
+                    {% for value, label in [('1','Strongly Disagree'),('2','Disagree'),('3','Slightly Agree'),('4','Agree'),('5','Strongly Agree')] %}
+                      <option value="{{ value }}">{{ value }} - {{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+        <div class="survey-endnote">
+          <p>{{ config.thanks }}</p>
+          <button class="btn primary" type="submit">Submit survey</button>
+        </div>
+      </section>
+    </form>
+  </div>
+</div>
+{% endblock %}

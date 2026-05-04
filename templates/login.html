@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-narrow">
+  <section class="hero-banner compact">
+    <div>
+      <span class="eyebrow">Graduate Employability Cycle of Learning Platform</span>
+      <h1>Sign in</h1>
+      <p class="lead">Thank you for supporting this collaborative employability development project.</p>
+    </div>
+    <div class="hero-visual logo-panel"><img class="hero-logo-image" src="{{ url_for('static', filename='images/logo.png') }}" alt="FutureYOU IQ logo"></div>
+  </section>
+  <div class="form-card narrow elevated">
+    <form method="post" class="stack-form">
+      <label>Username<input type="text" name="username" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

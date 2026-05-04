@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="content-narrow">
+  <section class="hero-banner compact">
+    <div>
+      <span class="eyebrow">Welcome to FutureYOU IQ</span>
+      <h1>Create your account</h1>
+      <p class="lead">Join the platform to contribute your perspective and support stronger graduate employability pathways.</p>
+    </div>
+    <div class="hero-visual logo-panel"><img class="hero-logo-image" src="{{ url_for('static', filename='images/logo.png') }}" alt="FutureYOU IQ logo"></div>
+  </section>
+  <div class="form-card narrow elevated">
+    <p class="muted">Choose the role that matches how you will participate in the platform.</p>
+    <form method="post" class="stack-form">
+      <label>Username<input type="text" name="username" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <label>User type
+        <select id="user_type" name="user_type" required>
+          <option value="students">Students</option>
+          <option value="faculty">Faculty</option>
+          <option value="industry">Industry</option>
+          <option value="admin">Admin</option>
+          <option value="researcher">Researcher</option>
+        </select>
+      </label>
+      <div id="admin-code-wrap" class="conditional-fields" style="display:none;">
+        <label>Internal code
+          <input type="password" name="admin_code" autocomplete="off" placeholder="Code">
+        </label>
+        <label id="domain-select-wrap">Domain
+          <select name="domain">
+            <option value="" selected disabled>Select your domain</option>
+            {% for domain in domains %}<option value="{{ domain }}">{{ domain }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" type="submit">Register</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

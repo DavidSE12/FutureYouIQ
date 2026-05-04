@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="page-header"><h1>{{ 'Faculty Subject Mapping' if kind == 'mapping' else 'Student Employability Mapping Survey & Signalling Checklist' }}</h1><p>Read-only result view.</p></div>
+  <div class="action-row"><a class="btn" href="{{ url_for('export_submission', kind=kind, submission_id=row['id'], fmt='pdf') }}">Download PDF</a><a class="btn" href="{{ url_for('export_submission', kind=kind, submission_id=row['id'], fmt='png') }}">Download PNG</a></div>
+  <section class="section-card">
+    <h2>Submission details</h2>
+    <ul class="list-plain compact">
+      <li><strong>Course:</strong> {{ course_name_from_code(row['course_code']) }}</li>
+      {% if kind == 'mapping' %}<li><strong>Subject:</strong> {{ row['subject_code'] }}</li>{% endif %}
+      <li><strong>Year level:</strong> {{ row['year_level'] }}</li>
+      <li><strong>Submitted:</strong> {{ row['created_at'] }}</li>
+    </ul>
+    <div class="card-grid four">
+      <article class="metric-card"><span>PC Phase 1 Industry</span><strong>{{ scores.industry_awareness }}</strong></article>
+      <article class="metric-card"><span>PC Phase 1 Self</span><strong>{{ scores.self_awareness }}</strong></article>
+      <article class="metric-card"><span>Phase 2 Practice</span><strong>{{ scores.practice }}</strong></article>
+      <article class="metric-card"><span>Phase 3 Signals</span><strong>{{ scores.signals }}</strong></article>
+    </div>
+  </section>
+  {% for section in sections %}
+  <section class="section-card">
+    <h2>{{ section.title }}</h2>
+    {% for entry in section.entries %}
+      <div class="mapping-block">
+        <h4>{{ entry.title }} — {{ entry.name }}</h4>
+        <p>{{ entry.description }}</p>
+        <p><strong>{{ entry.question }}</strong></p>
+        <p><strong>Recorded response:</strong> {{ entry.response_label }}</p>
+        {% if entry.selected_options %}
+          <p><strong>Selected options</strong></p>
+          <ul class="list-plain compact">
+            {% for option in entry.selected_options %}
+              <li>{{ option }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No additional options were selected for this item.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

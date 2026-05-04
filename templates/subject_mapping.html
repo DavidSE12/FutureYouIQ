@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Faculty Subject Mapping</h2>
+  <p class="muted">Structured subject mapping aligned to the Graduate Employability Cycle of Learning framework. Use the dropdowns to keep the interface clean while preserving the evidence-based sequence.</p>
+  <form method="post" class="stack-form">
+    <div class="grid two">
+      <label>Subject
+        <select name="subject_code" required>
+          {% for subject in subjects %}
+          <option value="{{ subject['subject_code'] }}">{{ subject['subject_code'] }} — {{ subject['subject_name'] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Year level
+        <select name="year_level" required>
+          {% for y in [1,2,3,4,5] %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <h3>Preparation — Industry Awareness</h3>
+    {% for item in industry_awareness %}
+      <details class="accordion" open>
+        <summary>{{ item.title }}</summary>
+        <p>{{ item.description }}</p>
+        <label>{{ item.question }}
+          <select name="{{ item.key }}_present" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+        <label>Dropdown evidence (multi-select)
+          <select name="{{ item.key }}_options" multiple size="6">
+            {% for opt in item.options %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Other<textarea name="{{ item.key }}_options_other"></textarea></label>
+      </details>
+    {% endfor %}
+
+    <h3>Preparation — Self-Awareness</h3>
+    {% for item in self_awareness %}
+      <details class="accordion">
+        <summary>{{ item.title }}</summary>
+        <p>{{ item.description }}</p>
+        <label>{{ item.question }}
+          <select name="{{ item.key }}_present" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+        <label>Dropdown evidence (multi-select)
+          <select name="{{ item.key }}_options" multiple size="6">
+            {% for opt in item.options %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Other<textarea name="{{ item.key }}_options_other"></textarea></label>
+      </details>
+    {% endfor %}
+
+    <h3>Practice — Practical Experience</h3>
+    {% for item in practical_experience %}
+      <details class="accordion">
+        <summary>{{ item.title }}</summary>
+        <p>{{ item.description }}</p>
+        <label>{{ item.question }}
+          <select name="{{ item.key }}_mode" required>
+            <option value="0">No</option>
+            <option value="1">Yes 1 — other than workplace / simulated</option>
+            <option value="2">Yes 2 — in the workplace</option>
+          </select>
+        </label>
+        <label>Dropdown evidence (multi-select)
+          <select name="{{ item.key }}_options" multiple size="6">
+            {% for opt in item.options %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Other<textarea name="{{ item.key }}_options_other"></textarea></label>
+      </details>
+    {% endfor %}
+
+    <h3>Performance — Observed Signals</h3>
+    {% for item in observed_signals %}
+      <details class="accordion">
+        <summary>{{ item.title }}</summary>
+        <p>{{ item.description }}</p>
+        <label>{{ item.question }}
+          <select name="{{ item.key }}_present" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+        <label>Dropdown evidence (multi-select)
+          <select name="{{ item.key }}_options" multiple size="8">
+            {% for opt in item.options %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Other<textarea name="{{ item.key }}_options_other"></textarea></label>
+      </details>
+    {% endfor %}
+
+    <button class="btn primary" type="submit">Submit subject mapping</button>
+  </form>
+</div>
+{% endblock %}

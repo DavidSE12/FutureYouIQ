@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Analytics dashboard</h2>
+  <p class="muted">Heat map generation and employability survey analytics for the currently supported course discipline.</p>
+</div>
+
+<div class="grid two analytics-grid">
+  <section class="card">
+    <h3>Year-level heat map summary</h3>
+    <table class="matrix-table heatmap-table">
+      <thead><tr><th>Year level</th><th>PC Phase 1 Industry</th><th>PC Phase 1 Self</th><th>Phase 2 Practice</th><th>Phase 3 Signals</th></tr></thead>
+      <tbody>
+      {% for year, block in heatmap_summary.items() %}
+        <tr>
+          <td>Year {{ year }}</td>
+          <td class="{{ scale_class(block.mean_industry_awareness, 'industry_awareness') }}">{{ block.mean_industry_awareness }}</td>
+          <td class="{{ scale_class(block.mean_self_awareness, 'self_awareness') }}">{{ block.mean_self_awareness }}</td>
+          <td class="{{ scale_class(block.mean_practice, 'practice') }}">{{ block.mean_practice }}</td>
+          <td class="{{ scale_class(block.mean_signals, 'signals') }}">{{ block.mean_signals }}</td>
+        </tr>
+      {% endfor %}
+      <tr>
+        <th>Course Level</th>
+        <td class="{{ scale_class(course_level.industry_awareness, 'industry_awareness') }}">{{ course_level.industry_awareness }}</td>
+        <td class="{{ scale_class(course_level.self_awareness, 'self_awareness') }}">{{ course_level.self_awareness }}</td>
+        <td class="{{ scale_class(course_level.practice, 'practice') }}">{{ course_level.practice }}</td>
+        <td class="{{ scale_class(course_level.signals, 'signals') }}">{{ course_level.signals }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>Employability dimension means</h3>
+    <table class="matrix-table">
+      <thead><tr><th>Dimension</th><th>Faculty</th><th>Industry</th><th>Students</th></tr></thead>
+      <tbody>
+      {% for dim_key, dim_label in dimension_labels %}
+      <tr>
+        <td>{{ dim_label }}</td>
+        <td>{{ survey_means.get('faculty', {}).get(dim_key, '-') }}</td>
+        <td>{{ survey_means.get('industry', {}).get(dim_key, '-') }}</td>
+        <td>{{ survey_means.get('students', {}).get(dim_key, '-') }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="grid two analytics-grid">
+  <section class="card">
+    <h3>Combined ranking</h3>
+    <ol>
+      {% for label, score in combined_ranking %}
+      <li><strong>{{ label }}</strong> — {{ score }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="card">
+    <h3>Demographic summary</h3>
+    {% if workforce %}
+      <div class="stats-grid">
+        <div class="stat-card"><span>{{ workforce.mean_age_display }}</span><small>Mean age</small></div>
+        <div class="stat-card"><span>{{ workforce.gender_distribution }}</span><small>Gender distribution</small></div>
+        <div class="stat-card"><span>{{ workforce.pct_full_time_display }}</span><small>Full-time employment</small></div>
+        <div class="stat-card"><span>{{ workforce.mean_income_display }}</span><small>Mean income</small></div>
+      </div>
+      <h4>Role distribution</h4>
+      <ul>{% for role, count in workforce.role_counts.items() %}<li>{{ role }} (n={{ count }})</li>{% endfor %}</ul>
+    {% else %}
+      <p>No industry survey data yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

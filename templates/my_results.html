@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header simple">
+  <span class="eyebrow">Read-only results</span>
+  <h1>My Submitted Results</h1>
+  <p>Your submissions are read-only and can be downloaded as PDF or PNG for your records.</p>
+</div>
+<div class="card elevated">
+  {% if results %}
+  <table class="data-table polished-table">
+    <thead><tr><th>Type</th><th>Course</th><th>Submitted</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td>{{ row['kind']|title }}</td>
+        <td>{{ row['course_code'] }}</td>
+        <td>{{ row['created_at'] }}</td>
+        <td><a href="{{ url_for('view_submission', kind=row['kind'], submission_id=row['id']) }}">View</a> · <a href="{{ url_for('export_submission', kind=row['kind'], submission_id=row['id'], fmt='pdf') }}">PDF</a> · <a href="{{ url_for('export_submission', kind=row['kind'], submission_id=row['id'], fmt='png') }}">PNG</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No submissions yet.</p>{% endif %}
+</div>
+{% endblock %}

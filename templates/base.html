@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FutureYOU IQ{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <script>
+    window.__NAV_DATA__ = {{ {
+      'authenticated': current_user is not none,
+      'username': current_user['username'] if current_user else None,
+      'user_type': current_user['user_type'] if current_user else None,
+      'links': (([
+        {'label':'Home','href': url_for('index')},
+        {'label':'Dashboard','href': url_for('dashboard')},
+        {'label':'Logout','href': url_for('logout')}
+      ]) if current_user else [
+        {'label':'Home','href': url_for('index')},
+        {'label':'Login','href': url_for('login')},
+        {'label':'Register','href': url_for('register')}
+      ])
+    }|tojson }};
+  </script>
+  <div id="nav-root"></div>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script>
+    document.querySelectorAll('[data-toggle-target]').forEach(function(sel) {
+      const target = document.getElementById(sel.dataset.toggleTarget);
+      const sync = () => {
+        if (!target) return;
+        const yesValues = (sel.dataset.toggleYes || '1,Yes').split(',');
+        target.style.display = yesValues.includes(sel.value) ? 'block' : 'none';
+      };
+      sel.addEventListener('change', sync);
+      sync();
+    });
+    const roleSelect = document.querySelector('#user_type');
+    if (roleSelect) {
+      const adminWrap = document.querySelector('#admin-code-wrap');
+      const domainWrap = document.querySelector('#domain-select-wrap');
+      const syncAdmin = () => {
+        const needsCode = roleSelect.value === 'admin' || roleSelect.value === 'researcher';
+        if (adminWrap) adminWrap.style.display = needsCode ? 'block' : 'none';
+        if (domainWrap) domainWrap.style.display = roleSelect.value === 'admin' ? 'block' : 'none';
+      };
+      roleSelect.addEventListener('change', syncAdmin); syncAdmin();
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/frontend.js') }}" defer></script>
+</body>
+</html>

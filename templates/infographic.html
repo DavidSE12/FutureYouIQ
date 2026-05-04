@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'infographic',
+  'title':'Employability Survey Infographic',
+  'subtitle':'A shared summary of workforce demographics and the eight employability dimensions across faculty, industry and students.',
+  'course_code': course_code,
+  'course_name': course_name,
+  'heroImage': url_for('static', filename='images/infographic_page.png'),
+  'means': data.means,
+  'ranking': data.ranking,
+  'workforce': data.workforce
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

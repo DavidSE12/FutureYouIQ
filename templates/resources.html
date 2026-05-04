@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid two">
+  <div class="card">
+    <h2>Faculty recommendations</h2>
+    {% for group, items in faculty_recommendations.items() %}
+      <h3>{{ group }}</h3>
+      <ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h2>Industry recommendations</h2>
+    {% for group, items in industry_recommendations.items() %}
+      <h3>{{ group }}</h3>
+      <ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

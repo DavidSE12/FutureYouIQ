@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<script>
+window.__PAGE_DATA__ = {{ {
+  'page':'home',
+  'authenticated': current_user is not none,
+  'dashboard_url': url_for('dashboard') if current_user else None,
+  'login_url': url_for('login'),
+  'register_url': url_for('register')
+}|tojson }};
+</script>
+<div id="page-root"></div>
+{% endblock %}

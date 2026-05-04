@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% from '_mapping_fields.html' import mapping_block %}
+{% block content %}
+<div class="card">
+  <h1>Discipline Subject Mapping</h1>
+  {% for paragraph in intro.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}
+  <form method="post" class="stack-form">
+    <section class="section-card">
+      <h2>Instructions</h2>
+      <p>Please complete the survey below.</p>
+      <p class="hint"><strong>Subject mapping guidance:</strong> The drop-down menus provide suggestions for how each factor or signal can be shared, discussed, explored, viewed, or evidenced within the subject. Please select all responses that apply where relevant.</p>
+      <p>Thank you!</p>
+      <div class="grid two">
+        <label>Course Name<select id="course-code-select" name="course_code" required>{% for course in courses %}<option value="{{ course.code }}">{{ course.name }}</option>{% endfor %}</select></label>
+        <label>Subject Code and Name<select id="subject-code-select" name="subject_code" required>{% for course in courses %}{% for subject in course.subjects %}<option value="{{ subject.subject_code }}" data-course="{{ course.code }}">{{ subject.subject_code }} - {{ subject.subject_name }}</option>{% endfor %}{% endfor %}</select><span class="hint">If no subjects appear for the selected course, ask an admin to add subjects in Course Management.</span></label>
+        <label>Subject Year Level<select name="year_level" required>{% for y in year_options %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label>
+      </div>
+    </section>
+    <section class="section-card">
+      <h2>PC Phase 1 - Industry Awareness - Subject Mapping Template (1)</h2>
+      <p>The learning framework proposed is based on detailed, employability research and outlines six Industry Awareness and four Self-Awareness Factors for the Pre-Condition Phase 1 of the Graduate Employability Cycle of Learning (Grant, et al., 2024). This phase prepares pre-qualified students for practical experiences and becomes the preliminary step to the Experiential Learning Cycle (Kolb, 1984) that students address prior to undertaking practical experience.</p>
+      <p>More specifically, the two components within the phase, Industry Awareness and Self-Awareness, complement and potentially enhance learning developed during practical experiences (Grant et al., 2023). Continuous exploration about an industry discipline and the workplace are associated with experiential learning from each practical experience.</p>
+      <p>Pre-Condition Phase 1 - Each Industry Awareness Factor (1-6) with descriptors will appear in each respective section for reference.</p>
+      {% for item in industry_awareness %}{{ mapping_block(item, 'binary') }}{% endfor %}
+    </section>
+    <section class="section-card">
+      <h2>PC Phase 1 - Self-Awareness - Subject Mapping Template (2)</h2>
+      <p>The four Self-Awareness Factors complete the Pre-Condition Phase 1 of the Graduate Employability Cycle of Learning (Grant, et al., 2024) which prepares pre-qualified students for practical experiences. Continuous learning about [your]self, and the workplace are associated with each practical experience.</p>
+      <p>Pre-Condition Phase 1 - Each Self Awareness Factor (1-4) with descriptors will appear in each respective section for reference.</p>
+      {% for item in self_awareness %}{{ mapping_block(item, 'binary') }}{% endfor %}
+    </section>
+    <section class="section-card">
+      <h2>Phase 2 - Practical Experience - Subject Mapping Template (3)</h2>
+      <p>The inclusion of practical experience plays a considerable role, in conjunction with education, to contribute to the learning process (typically occurring in a cycle) and how the learner can relate these experiences to graduate outcomes.</p>
+      <p>The subject discipline mapping task (Template 3) has been designed to identify the extent to which the four Experiential Learning Cycle (Kolb, 1984) stages, Phase 2 of the Graduate Employability Cycle of Learning, are addressed in individual subjects within entire course disciplines.</p>
+      <p>The following three coding descriptors provide information relating to the structure of the subject in terms of addressing practical experience: No/Not a subject requirement; Yes 1 - Practical experience is undertaken in environments other than the workplace; Yes 2 - Practical experience is implemented in the workplace of an industry discipline and may or may not also occur in other non-workplace environments.</p>
+      {% for item in practical_experience %}{{ mapping_block(item, 'ternary') }}{% endfor %}
+    </section>
+    <section class="section-card">
+      <h2>Phase 3 - Observed Signals - Subject Mapping Template (4)</h2>
+      <p>Assessing a job applicant against the job criteria which includes skills, knowledge, and attributes, is difficult as they are not directly observable from evidence provided in a job application or from an interview, during job recruitment and selection. In contrast, practical experiences allow students to be observed, evaluated and recognised for a range of skills, knowledge and attributes, including work ethic, that they possess.</p>
+      <p>Graduate employability signalling is important throughout the job recruitment and selection process. A set of 10 Observed Signals (Grant, Hanlon & Young, 2024) were identified, each with multiple indicators to validate and distinguish the employability of pre-qualified students. Alongside each Observed Signals indicator is a drop-down menu outlining how these indicators are present within the subject.</p>
+      {% for item in observed_signals %}{{ mapping_block(item, 'binary') }}{% endfor %}
+      <button class="btn primary" type="submit">Submit subject mapping</button>
+    </section>
+  </form>
+</div>
+<script>
+(function() {
+  const courseSelect = document.getElementById('course-code-select');
+  const subjectSelect = document.getElementById('subject-code-select');
+  if (!courseSelect || !subjectSelect) return;
+  const options = Array.from(subjectSelect.options);
+  function syncSubjects() {
+    const selectedCourse = courseSelect.value;
+    let firstVisible = null;
+    options.forEach(function(option) {
+      const show = option.dataset.course === selectedCourse;
+      option.hidden = !show;
+      option.disabled = !show;
+      if (show && !firstVisible) firstVisible = option;
+    });
+    if (firstVisible) {
+      subjectSelect.value = firstVisible.value;
+      subjectSelect.disabled = false;
+    } else {
+      subjectSelect.value = '';
+      subjectSelect.disabled = true;
+    }
+  }
+  courseSelect.addEventListener('change', syncSubjects);
+  syncSubjects();
+})();
+</script>
+{% endblock %}
